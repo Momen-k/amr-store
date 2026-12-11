@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amr Store — Fresh Food & Everyday Essentials</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              DEFAULT: '#1B4332',
+              light: '#2D6A4F',
+              dark: '#112A1F',
+              muted: '#D8F3DC'
+            },
+            cream: {
+              DEFAULT: '#FAF7F0',
+              dark: '#F0EAD8',
+              card: '#FFFFFF'
+            },
+            tangerine: {
+              DEFAULT: '#E86F2C',
+              hover: '#D15B1B',
+              soft: '#FDECE2'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Cairo', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Cairo', 'sans-serif'],
+            arabic: ['Cairo', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #FAF7F0; color: #1A2421; }
+    [dir="rtl"] body { font-family: 'Cairo', sans-serif; }
+    [dir="rtl"] .font-display { font-family: 'Cairo', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeIn 0.35s ease-out forwards; }
+  </style>
+</head>
+<body class="antialiased selection:bg-tangerine selection:text-white">
+
+  <!-- Prototype Banner -->
+  <div class="bg-forest-dark text-cream/90 text-xs py-2 px-4 text-center font-medium tracking-wide flex flex-wrap items-center justify-center gap-2">
+    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-tangerine text-white" data-i18n="proto_badge">Prototype Demo</span>
+    <span data-i18n="proto_banner">Amr Store Website Concept — Interactive Storefront & Cart Preview</span>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-forest/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 shrink-0 group">
+          <div class="w-11 h-11 rounded-2xl bg-forest flex items-center justify-center text-cream shadow-sm group-hover:bg-forest-light transition-colors">
+            <svg class="w-6 h-6 text-tangerine" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-4.97 0-9 4.03-9 9 0 3.92 2.51 7.24 6 8.48V21h6v-.52c3.49-1.24 6-4.56 6-8.48 0-4.97-4.03-9-9-9z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2 3 2 7 0 11M12 3c-2 3-2 7 0 11"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-xl tracking-tight text-forest block leading-none" data-i18n="brand_name">AMR STORE</span>
+            <span class="text-[11px] font-medium text-forest/60 tracking-wider uppercase" data-i18n="brand_sub">Fresh Everyday</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-forest/80">
+          <a href="#categories" class="hover:text-tangerine transition-colors" data-i18n="nav_categories">Categories</a>
+          <a href="#products" class="hover:text-tangerine transition-colors" data-i18n="nav_popular">Popular Products</a>
+          <a href="#about" class="hover:text-tangerine transition-colors" data-i18n="nav_about">Why Amr Store</a>
+          <a href="#checklist" class="hover:text-tangerine transition-colors" data-i18n="nav_launch">Launch Plan</a>
+        </nav>
+
+        <!-- Search + Language + Cart Actions -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Search Bar (Desktop) -->
+          <div class="relative hidden lg:block w-60">
+            <input id="searchInput" type="text" placeholder="Search fresh groceries..." data-i18n-placeholder="search_placeholder"
+              class="w-full bg-white border border-forest/15 rounded-full py-2 ps-9 pe-4 text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest transition-colors" />
+            <svg class="w-4 h-4 text-forest/40 absolute start-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+          </div>
+
+          <!-- English / Arabic Language Toggle -->
+          <button id="langToggle" onclick="toggleLanguage()" aria-label="Switch Language"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-forest/20 bg-white hover:bg-forest hover:text-white text-forest text-xs sm:text-sm font-bold transition-all shadow-xs cursor-pointer">
+            <svg class="w-4 h-4 text-tangerine" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span id="langLabel">عربي</span>
+          </button>
+
+          <!-- Cart Trigger -->
+          <button onclick="toggleCart(true)"
+            class="relative inline-flex items-center gap-2 bg-forest hover:bg-forest-light text-cream px-4 py-2.5 rounded-full text-sm font-semibold shadow-sm transition-all cursor-pointer">
+            <svg class="w-4 h-4 text-tangerine" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            <span class="hidden sm:inline" data-i18n="cart_btn">Basket</span>
+            <span id="cartBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-tangerine text-white text-xs font-bold">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar -->
+      <div class="pb-3 lg:hidden">
+        <div class="relative">
+          <input id="mobileSearchInput" type="text" placeholder="Search fresh groceries..." data-i18n-placeholder="search_placeholder"
+            class="w-full bg-white border border-forest/15 rounded-full py-2 ps-9 pe-4 text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest" />
+          <svg class="w-4 h-4 text-forest/40 absolute start-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden pt-8 pb-16 sm:pt-14 sm:pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-forest rounded-[2rem] p-8 sm:p-12 lg:p-16 text-cream relative overflow-hidden shadow-xl">
+        <!-- Decorative Circles -->
+        <div class="absolute -top-24 -end-24 w-80 h-80 rounded-full bg-forest-light/40 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -start-24 w-72 h-72 rounded-full bg-tangerine/20 blur-2xl pointer-events-none"></div>
+
+        <div class="grid lg:grid-cols-12 gap-10 items-center relative z-10">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-tangerine-soft">
+              <span class="w-2 h-2 rounded-full bg-tangerine animate-pulse"></span>
+              <span data-i18n="hero_pill">Same-Day Neighborhood Delivery</span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.15] tracking-tight" data-i18n="hero_title">
+              Fresh food. Simple shopping. Everyday essentials.
+            </h1>
+
+            <p class="text-cream/80 text-base sm:text-lg max-w-xl leading-relaxed" data-i18n="hero_desc">
+              Handpicked farm produce, morning-baked bread, farm dairy, and trusted pantry staples—delivered straight to your kitchen with zero hassle.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#products" class="inline-flex items-center gap-2 bg-tangerine hover:bg-tangerine-hover text-white font-bold px-7 py-3.5 rounded-full shadow-lg shadow-tangerine/25 transition-all">
+                <span data-i18n="hero_cta_primary">Shop Fresh Now</span>
+                <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7"/>
+                </svg>
+              </a>
+              <a href="#categories" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 text-cream font-semibold px-6 py-3.5 rounded-full border border-white/15 transition-all" data-i18n="hero_cta_secondary">
+                Browse Categories
+              </a>
+            </div>
+
+            <!-- Trust Stats -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+              <div>
+                <p class="font-display font-extrabold text-xl sm:text-2xl text-tangerine">100%</p>
+                <p class="text-xs text-cream/70" data-i18n="stat_1">Farm-Fresh Daily</p>
+              </div>
+              <div>
+                <p class="font-display font-extrabold text-xl sm:text-2xl text-tangerine">45 min</p>
+                <p class="text-xs text-cream/70" data-i18n="stat_2">Express Delivery</p>
+              </div>
+              <div>
+                <p class="font-display font-extrabold text-xl sm:text-2xl text-tangerine">4.9 ★</p>
+                <p class="text-xs text-cream/70" data-i18n="stat_3">Local Customer Rating</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Visual Card Grid -->
+          <div class="lg:col-span-5">
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-cream text-forest p-5 rounded-3xl shadow-md space-y-3 transform translate-y-3">
+                <span class="text-4xl block">🥑</span>
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-tangerine" data-i18n="cat_produce">Fresh Produce</span>
+                  <h3 class="font-display font-bold text-base" data-i18n="hero_card_1">Organic Greens & Fruit</h3>
+                </div>
+              </div>
+              <div class="bg-cream-dark text-forest p-5 rounded-3xl shadow-md space-y-3">
+                <span class="text-4xl block">🥖</span>
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-tangerine" data-i18n="cat_bakery">Bakery</span>
+                  <h3 class="font-display font-bold text-base" data-i18n="hero_card_2">Warm Morning Loaves</h3>
+                </div>
+              </div>
+              <div class="bg-cream-dark text-forest p-5 rounded-3xl shadow-md space-y-3 transform translate-y-3">
+                <span class="text-4xl block">🥛</span>
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-tangerine" data-i18n="cat_dairy">Dairy & Eggs</span>
+                  <h3 class="font-display font-bold text-base" data-i18n="hero_card_3">Free-Range & Farm Milk</h3>
+                </div>
+              </div>
+              <div class="bg-cream text-forest p-5 rounded-3xl shadow-md space-y-3">
+                <span class="text-4xl block">🫒</span>
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-tangerine" data-i18n="cat_pantry">Pantry Staples</span>
+                  <h3 class="font-display font-bold text-base" data-i18n="hero_card_4">Oils, Grains & Honey</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section id="categories" class="py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-tangerine" data-i18n="cat_eyebrow">Shop By Aisle</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-forest mt-1" data-i18n="cat_heading">Everyday Food Categories</h2>
+        </div>
+        <button onclick="filterCategory('all')" class="text-sm font-bold text-forest hover:text-tangerine transition-colors self-start sm:self-auto cursor-pointer" data-i18n="cat_view_all">
+          Show All Aisles →
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Category 1 -->
+        <button onclick="filterCategory('produce')" class="cat-card group text-start bg-white hover:bg-forest p-6 rounded-3xl border border-forest/10 shadow-xs transition-all duration-300 cursor-pointer" data-cat="produce">
+          <div class="w-14 h-14 rounded-2xl bg-forest-muted group-hover:bg-white/15 flex items-center justify-center text-3xl mb-5 transition-colors">🥬</div>
+          <h3 class="font-display font-bold text-lg text-forest group-hover:text-cream transition-colors" data-i18n="cat_produce">Fresh Produce</h3>
+          <p class="text-sm text-forest/65 group-hover:text-cream/75 mt-1.5" data-i18n="cat_produce_desc">Crisp vegetables, seasonal fruits, and fresh herbs picked daily.</p>
+          <span class="inline-block mt-4 text-xs font-bold text-tangerine" data-i18n="cat_items_4">4 Essentials →</span>
+        </button>
+
+        <!-- Category 2 -->
+        <button onclick="filterCategory('dairy')" class="cat-card group text-start bg-white hover:bg-forest p-6 rounded-3xl border border-forest/10 shadow-xs transition-all duration-300 cursor-pointer" data-cat="dairy">
+          <div class="w-14 h-14 rounded-2xl bg-tangerine-soft group-hover:bg-white/15 flex items-center justify-center text-3xl mb-5 transition-colors">🥚</div>
+          <h3 class="font-display font-bold text-lg text-forest group-hover:text-cream transition-colors" data-i18n="cat_dairy">Dairy & Eggs</h3>
+          <p class="text-sm text-forest/65 group-hover:text-cream/75 mt-1.5" data-i18n="cat_dairy_desc">Farm milk, organic free-range eggs, artisanal cheese, and yogurt.</p>
+          <span class="inline-block mt-4 text-xs font-bold text-tangerine" data-i18n="cat_items_4">4 Essentials →</span>
+        </button>
+
+        <!-- Category 3 -->
+        <button onclick="filterCategory('bakery')" class="cat-card group text-start bg-white hover:bg-forest p-6 rounded-3xl border border-forest/10 shadow-xs transition-all duration-300 cursor-pointer" data-cat="bakery">
+          <div class="w-14 h-14 rounded-2xl bg-cream-dark group-hover:bg-white/15 flex items-center justify-center text-3xl mb-5 transition-colors">🥐</div>
+          <h3 class="font-display font-bold text-lg text-forest group-hover:text-cream transition-colors" data-i18n="cat_bakery">Bakery</h3>
+          <p class="text-sm text-forest/65 group-hover:text-cream/75 mt-1.5" data-i18n="cat_bakery_desc">Sourdough loaves, whole-grain flatbreads, and flaky morning pastries.</p>
+          <span class="inline-block mt-4 text-xs font-bold text-tangerine" data-i18n="cat_items_4">4 Essentials →</span>
+        </button>
+
+        <!-- Category 4 -->
+        <button onclick="filterCategory('pantry')" class="cat-card group text-start bg-white hover:bg-forest p-6 rounded-3xl border border-forest/10 shadow-xs transition-all duration-300 cursor-pointer" data-cat="pantry">
+          <div class="w-14 h-14 rounded-2xl bg-forest-muted group-hover:bg-white/15 flex items-center justify-center text-3xl mb-5 transition-colors">🍯</div>
+          <h3 class="font-display font-bold text-lg text-forest group-hover:text-cream transition-colors" data-i18n="cat_pantry">Pantry Staples</h3>
+          <p class="text-sm text-forest/65 group-hover:text-cream/75 mt-1.5" data-i18n="cat_pantry_desc">Extra-virgin olive oil, raw honey, aged rice, and everyday cooking basics.</p>
+          <span class="inline-block mt-4 text-xs font-bold text-tangerine" data-i18n="cat_items_4">4 Essentials →</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Products Section -->
+  <section id="products" class="py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-tangerine" data-i18n="prod_eyebrow">Customer Favorites</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-forest mt-1" data-i18n="prod_heading">Popular Everyday Products</h2>
+        </div>
+
+        <!-- Filter Pills -->
+        <div id="filterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="filterCategory('all')" data-filter="all" class="filter-pill active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-forest text-cream transition-all cursor-pointer" data-i18n="filter_all">All Items</button>
+          <button onclick="filterCategory('produce')" data-filter="produce" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-forest border border-forest/15 hover:border-forest transition-all cursor-pointer" data-i18n="cat_produce">Fresh Produce</button>
+          <button onclick="filterCategory('dairy')" data-filter="dairy" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-forest border border-forest/15 hover:border-forest transition-all cursor-pointer" data-i18n="cat_dairy">Dairy & Eggs</button>
+          <button onclick="filterCategory('bakery')" data-filter="bakery" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-forest border border-forest/15 hover:border-forest transition-all cursor-pointer" data-i18n="cat_bakery">Bakery</button>
+          <button onclick="filterCategory('pantry')" data-filter="pantry" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-forest border border-forest/15 hover:border-forest transition-all cursor-pointer" data-i18n="cat_pantry">Pantry Staples</button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+
+      <!-- Empty Search State -->
+      <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-forest/10">
+        <span class="text-4xl block mb-3">🧺</span>
+        <h3 class="font-display font-bold text-lg text-forest" data-i18n="empty_title">No matching groceries found</h3>
+        <p class="text-sm text-forest/60 mt-1" data-i18n="empty_desc">Try clearing your search or switching to another category.</p>
+        <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-full bg-forest text-cream text-sm font-semibold cursor-pointer" data-i18n="empty_btn">Reset Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Brand Promise Section -->
+  <section id="about" class="py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-cream-dark rounded-[2rem] p-8 sm:p-12 lg:p-16 border border-forest/10">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="text-xs font-bold uppercase tracking-widest text-tangerine" data-i18n="about_eyebrow">Our Brand Promise</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-forest leading-tight" data-i18n="about_title">
+              Honest groceries, straightforward pricing, dependable freshness.
+            </h2>
+            <p class="text-forest/75 leading-relaxed" data-i18n="about_desc">
+              Amr Store was created to take the stress out of daily food shopping. We partner directly with trusted local farms and artisan bakers so your everyday essentials arrive fresh, fairly priced, and ready for the family table.
+            </p>
+            <div class="grid sm:grid-cols-2 gap-4 pt-2">
+              <div class="bg-cream p-4 rounded-2xl border border-forest/10">
+                <h4 class="font-display font-bold text-forest text-sm" data-i18n="pillar_1_t">Morning Harvest</h4>
+                <p class="text-xs text-forest/65 mt-1" data-i18n="pillar_1_d">Produce sourced early each morning for peak crispness.</p>
+              </div>
+              <div class="bg-cream p-4 rounded-2xl border border-forest/10">
+                <h4 class="font-display font-bold text-forest text-sm" data-i18n="pillar_2_t">Clear, Honest Cart</h4>
+                <p class="text-xs text-forest/65 mt-1" data-i18n="pillar_2_d">No hidden fees—see your running total and delivery progress live.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Delivery & Launch Roadmap Card (From Presentation) -->
+          <div id="checklist" class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-forest/10">
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-tangerine" data-i18n="roadmap_badge">Store Launch Plan</span>
+                <h3 class="font-display font-extrabold text-xl text-forest" data-i18n="roadmap_title">4-Phase Delivery & Launch Checklist</h3>
+              </div>
+              <span class="w-10 h-10 rounded-xl bg-forest-muted text-forest flex items-center justify-center font-bold text-sm">2026</span>
+            </div>
+
+            <div class="space-y-3.5">
+              <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-cream/70 border border-forest/5">
+                <span class="w-7 h-7 rounded-full bg-forest text-cream text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <div>
+                  <h4 class="font-bold text-sm text-forest" data-i18n="phase_1_t">Phase 1 — Brand, Catalogue & Delivery Zone</h4>
+                  <p class="text-xs text-forest/65 mt-0.5" data-i18n="phase_1_d">Confirm product range, photography, store currency, and delivery areas.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-cream/70 border border-forest/5">
+                <span class="w-7 h-7 rounded-full bg-forest text-cream text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <div>
+                  <h4 class="font-bold text-sm text-forest" data-i18n="phase_2_t">Phase 2 — Storefront Build & Merchant Setup</h4>
+                  <p class="text-xs text-forest/65 mt-0.5" data-i18n="phase_2_d">Configure merchant account, tax rules, shipping rates, and store policies.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-cream/70 border border-forest/5">
+                <span class="w-7 h-7 rounded-full bg-forest text-cream text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <div>
+                  <h4 class="font-bold text-sm text-forest" data-i18n="phase_3_t">Phase 3 — Live Inventory & Payment Gateway</h4>
+                  <p class="text-xs text-forest/65 mt-0.5" data-i18n="phase_3_d">Connect supported payment provider and upload live stock & pricing.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-cream/70 border border-forest/5">
+                <span class="w-7 h-7 rounded-full bg-tangerine text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+                <div>
+                  <h4 class="font-bold text-sm text-forest" data-i18n="phase_4_t">Phase 4 — Mobile QA, Test Orders & Handover</h4>
+                  <p class="text-xs text-forest/65 mt-0.5" data-i18n="phase_4_d">Run test transactions, verify order notifications, and go live.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-forest-dark text-cream/80 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+        <div class="md:col-span-2 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="font-display font-extrabold text-xl text-white" data-i18n="brand_name">AMR STORE</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-tangerine text-white uppercase" data-i18n="proto_badge">Prototype Demo</span>
+          </div>
+          <p class="text-sm text-cream/65 max-w-md" data-i18n="footer_tagline">
+            Amr Store — Fresh choices for every day. Modern online food store concept built for fast, friendly neighborhood grocery shopping.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-white text-sm mb-3" data-i18n="footer_aisles">Store Aisles</h4>
+          <ul class="space-y-2 text-sm text-cream/65">
+            <li><a href="#products" onclick="filterCategory('produce')" class="hover:text-tangerine transition-colors" data-i18n="cat_produce">Fresh Produce</a></li>
+            <li><a href="#products" onclick="filterCategory('dairy')" class="hover:text-tangerine transition-colors" data-i18n="cat_dairy">Dairy & Eggs</a></li>
+            <li><a href="#products" onclick="filterCategory('bakery')" class="hover:text-tangerine transition-colors" data-i18n="cat_bakery">Bakery</a></li>
+            <li><a href="#products" onclick="filterCategory('pantry')" class="hover:text-tangerine transition-colors" data-i18n="cat_pantry">Pantry Staples</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-white text-sm mb-3" data-i18n="footer_care">Customer Care</h4>
+          <ul class="space-y-2 text-sm text-cream/65">
+            <li><a href="#about" class="hover:text-tangerine transition-colors" data-i18n="footer_delivery">Delivery Areas & Hours</a></li>
+            <li><a href="#checklist" class="hover:text-tangerine transition-colors" data-i18n="footer_payment">Payment & Launch Setup</a></li>
+            <li><a href="#about" class="hover:text-tangerine transition-colors" data-i18n="footer_freshness">100% Freshness Guarantee</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/50">
+        <p data-i18n="footer_copy">© 2026 Amr Store. Website Concept & Interactive Prototype.</p>
+        <p data-i18n="footer_note">Demo storefront — no real payments are processed.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Quick-View Modal -->
+  <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/60 backdrop-blur-xs">
+    <div class="bg-cream rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-forest/10 relative animate-fade">
+      <button onclick="closeQuickView()" class="absolute top-5 end-5 w-9 h-9 rounded-full bg-white hover:bg-forest hover:text-white text-forest flex items-center justify-center transition-colors cursor-pointer">✕</button>
+      <div id="quickViewContent"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart & Prototype Checkout Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-forest-dark/60 backdrop-blur-xs"></div>
+    <div class="absolute inset-y-0 end-0 max-w-md w-full bg-cream shadow-2xl flex flex-col justify-between animate-fade">
+      <!-- Drawer Header -->
+      <div class="p-6 border-b border-forest/10 bg-white flex items-center justify-between">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="font-display font-extrabold text-xl text-forest" data-i18n="cart_title">Your Basket</h3>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-tangerine-soft text-tangerine uppercase" data-i18n="proto_badge">Prototype Demo</span>
+          </div>
+          <p id="freeDeliveryText" class="text-xs text-forest/65 mt-1"></p>
+        </div>
+        <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-cream hover:bg-forest hover:text-white text-forest flex items-center justify-center transition-colors cursor-pointer">✕</button>
+      </div>
+
+      <!-- Free Delivery Progress Bar -->
+      <div class="px-6 py-2.5 bg-forest-muted/50 border-b border-forest/10">
+        <div class="w-full h-2 bg-white rounded-full overflow-hidden">
+          <div id="deliveryProgressBar" class="h-full bg-forest transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Cart Items or Checkout Form -->
+      <div id="cartBody" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+      <!-- Drawer Footer -->
+      <div id="cartFooter" class="p-6 bg-white border-t border-forest/10 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 start-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 bg-forest-dark text-cream px-5 py-3 rounded-full shadow-xl text-sm font-semibold">
+    <span class="w-2 h-2 rounded-full bg-tangerine"></span>
+    <span id="toastMsg"></span>
+  </div>
+
+  <script>
+    // Bilingual Dictionary (EN / AR)
+    const i18n = {
+      en: {
+        proto_badge: "Prototype Demo",
+        proto_banner: "Amr Store Website Concept — Interactive Storefront & Cart Preview",
+        brand_name: "AMR STORE",
+        brand_sub: "Fresh Everyday",
+        nav_categories: "Categories",
+        nav_popular: "Popular Products",
+        nav_about: "Why Amr Store",
+        nav_launch: "Launch Plan",
+        search_placeholder: "Search fresh groceries...",
+        cart_btn: "Basket",
+        hero_pill: "Same-Day Neighborhood Delivery",
+        hero_title: "Fresh food. Simple shopping. Everyday essentials.",
+        hero_desc: "Handpicked farm produce, morning-baked bread, farm dairy, and trusted pantry staples—delivered straight to your kitchen with zero hassle.",
+        hero_cta_primary: "Shop Fresh Now",
+        hero_cta_secondary: "Browse Categories",
+        stat_1: "Farm-Fresh Daily",
+        stat_2: "Express Delivery",
+        stat_3: "Local Customer Rating",
+        hero_card_1: "Organic Greens & Fruit",
+        hero_card_2: "Warm Morning Loaves",
+        hero_card_3: "Free-Range & Farm Milk",
+        hero_card_4: "Oils, Grains & Honey",
+        cat_eyebrow: "Shop By Aisle",
+        cat_heading: "Everyday Food Categories",
+        cat_view_all: "Show All Aisles →",
+        cat_produce: "Fresh Produce",
+        cat_produce_desc: "Crisp vegetables, seasonal fruits, and fresh herbs picked daily.",
+        cat_dairy: "Dairy & Eggs",
+        cat_dairy_desc: "Farm milk, organic free-range eggs, artisanal cheese, and yogurt.",
+        cat_bakery: "Bakery",
+        cat_bakery_desc: "Sourdough loaves, whole-grain flatbreads, and flaky morning pastries.",
+        cat_pantry: "Pantry Staples",
+        cat_pantry_desc: "Extra-virgin olive oil, raw honey, aged rice, and everyday cooking basics.",
+        cat_items_4: "4 Essentials →",
+        prod_eyebrow: "Customer Favorites",
+        prod_heading: "Popular Everyday Products",
+        filter_all: "All Items",
+        empty_title: "No matching groceries found",
+        empty_desc: "Try clearing your search or switching to another category.",
+        empty_btn: "Reset Filters",
+        about_eyebrow: "Our Brand Promise",
+        about_title: "Honest groceries, straightforward pricing, dependable freshness.",
+        about_desc: "Amr Store was created to take the stress out of daily food shopping. We partner directly with trusted local farms and artisan bakers so your everyday essentials arrive fresh, fairly priced, and ready for the family table.",
+        pillar_1_t: "Morning Harvest",
+        pillar_1_d: "Produce sourced early each morning for peak crispness.",
+        pillar_2_t: "Clear, Honest Cart",
+        pillar_2_d: "No hidden fees—see your running total and delivery progress live.",
+        roadmap_badge: "Store Launch Plan",
+        roadmap_title: "4-Phase Delivery & Launch Checklist",
+        phase_1_t: "Phase 1 — Brand, Catalogue & Delivery Zone",
+        phase_1_d: "Confirm product range, photography, store currency, and delivery areas.",
+        phase_2_t: "Phase 2 — Storefront Build & Merchant Setup",
+        phase_2_d: "Configure merchant account, tax rules, shipping rates, and store policies.",
+        phase_3_t: "Phase 3 — Live Inventory & Payment Gateway",
+        phase_3_d: "Connect supported payment provider and upload live stock & pricing.",
+        phase_4_t: "Phase 4 — Mobile QA, Test Orders & Handover",
+        phase_4_d: "Run test transactions, verify order notifications, and go live.",
+        footer_tagline: "Amr Store — Fresh choices for every day. Modern online food store concept built for fast, friendly neighborhood grocery shopping.",
+        footer_aisles: "Store Aisles",
+        footer_care: "Customer Care",
+        footer_delivery: "Delivery Areas & Hours",
+        footer_payment: "Payment & Launch Setup",
+        footer_freshness: "100% Freshness Guarantee",
+        footer_copy: "© 2026 Amr Store. Website Concept & Interactive Prototype.",
+        footer_note: "Demo storefront — no real payments are processed.",
+        add_to_cart: "Add to Basket",
+        quick_view: "Details",
+        cart_title: "Your Basket",
+        cart_empty_t: "Your basket is empty",
+        cart_empty_d: "Add fresh produce, warm bread, or pantry essentials to start your order.",
+        cart_browse: "Explore Products",
+        subtotal: "Subtotal",
+        delivery_fee: "Delivery",
+        free: "FREE",
+        total: "Running Total",
+        proceed_checkout: "Proceed to Demo Checkout",
+        back_to_cart: "← Back to Basket",
+        checkout_title: "Prototype Checkout",
+        checkout_notice: "This is a demonstration checkout. No real charge or live dispatch will occur.",
+        full_name: "Customer Name",
+        delivery_address: "Neighborhood / Street Address",
+        delivery_slot: "Preferred Delivery Window",
+        slot_1: "Today, Within 45 Mins (Express)",
+        slot_2: "Today, 6:00 PM – 8:00 PM",
+        slot_3: "Tomorrow Morning, 9:00 AM – 11:00 AM",
+        place_demo_order: "Confirm Demo Order",
+        order_confirmed_t: "Demo Order Confirmed!",
+        order_confirmed_d: "Thank you for testing the Amr Store shopping experience. Your prototype receipt is ready below.",
+        start_new_order: "Continue Shopping",
+        added_toast: "added to your basket",
+        free_away: "Add ${amount} more for FREE delivery",
+        free_unlocked: "You unlocked FREE neighborhood delivery!"
+      },
+      ar: {
+        proto_badge: "نموذج تجريبي",
+        proto_banner: "تصور موقع متجر عمرو — معاينة تفاعلية للمتجر وسلة التسوق",
+        brand_name: "متجر عمرو",
+        brand_sub: "طازج كل يوم",
+        nav_categories: "الأقسام",
+        nav_popular: "المنتجات الأكثر طلباً",
+        nav_about: "لماذا متجر عمرو",
+        nav_launch: "خطة الإطلاق",
+        search_placeholder: "ابحث عن المنتجات الطازجة...",
+        cart_btn: "السلة",
+        hero_pill: "توصيل سريع في نفس اليوم",
+        hero_title: "طعام طازج. تسوق بسيط. أساسيات كل يوم.",
+        hero_desc: "خضروات وفواكه منتقاة من المزرعة، مخبوزات صباحية دافئة، ألبان طازجة، ومستلزمات المطبخ الأساسية تصلك إلى باب منزلك بكل سهولة.",
+        hero_cta_primary: "تسوق الآن",
+        hero_cta_secondary: "تصفح الأقسام",
+        stat_1: "طازج يومياً من المزرعة",
+        stat_2: "توصيل سريع",
+        stat_3: "تقييم العملاء المحليين",
+        hero_card_1: "خضروات وفواكه عضوية",
+        hero_card_2: "خبز الصباح الدافئ",
+        hero_card_3: "ألبان وبيض بلدي طازج",
+        hero_card_4: "زيوت وحبوب وعسل طبيعي",
+        cat_eyebrow: "تسوق حسب القسم",
+        cat_heading: "أقسام الغذاء اليومية",
+        cat_view_all: "عرض كل الأقسام ←",
+        cat_produce: "خضروات وفواكه",
+        cat_produce_desc: "خضروات مقرمشة، فواكه موسمية، وأعشاب طازجة تُقطف يومياً.",
+        cat_dairy: "الألبان والبيض",
+        cat_dairy_desc: "حليب المزرعة، بيض عضوي طازج، أجبان طبيعية، وزبادي.",
+        cat_bakery: "المخبوزات",
+        cat_bakery_desc: "خبز الساوردو، مخبوزات الحبوب الكاملة، ومعجنات الصباح الطازجة.",
+        cat_pantry: "أساسيات المطبخ",
+        cat_pantry_desc: "زيت زيتون بكر ممتاز، عسل نحل خام، أرز فاخر، ومستلزمات الطبخ.",
+        cat_items_4: "٤ منتجات أساسية ←",
+        prod_eyebrow: "الأكثر مبيعاً",
+        prod_heading: "المنتجات اليومية المفضلة",
+        filter_all: "الكل",
+        empty_title: "لم يتم العثور على منتجات مطابقة",
+        empty_desc: "جرب مسح البحث أو اختيار قسم آخر.",
+        empty_btn: "إعادة ضبط الفلاتر",
+        about_eyebrow: "وعد علامتنا التجارية",
+        about_title: "منتجات موثوقة، أسعار واضحة، وطزاجة مضمونة.",
+        about_desc: "تأسس متجر عمرو ليجعل التسوق الغذائي اليومي تجربة مريحة وسريعة. نتعاون مباشرة مع أفضل المزارع والمخابز المحلية لتصلك احتياجاتك طازجة وبأسعار عادلة.",
+        pillar_1_t: "حصاد الصباح",
+        pillar_1_d: "نختار الخضروات والفواكه في الصباح الباكر لضمان أعلى جودة.",
+        pillar_2_t: "سلة تسوق واضحة",
+        pillar_2_d: "بدون رسوم خفية — تابع إجمالي مشترياتك ومؤشر التوصيل المجاني لحظة بلحظة.",
+        roadmap_badge: "خطة إطلاق المتجر",
+        roadmap_title: "مراحل التنفيذ والتشغيل الأربعة",
+        phase_1_t: "المرحلة ١ — الهوية والمنتجات ونطاق التوصيل",
+        phase_1_d: "اعتماد قائمة المنتجات والصور والعملة ومناطق التوصيل.",
+        phase_2_t: "المرحلة ٢ — بناء المتجر وإعداد حساب التاجر",
+        phase_2_d: "تجهيز إعدادات المتجر والضرائب وقواعد الشحن وسياسات الخدمة.",
+        phase_3_t: "المرحلة ٣ — المخزون الفعلي وبوابة الدفع",
+        phase_3_d: "ربط مزود الدفع المعتمد وإضافة المخزون والأسعار النهائية.",
+        phase_4_t: "المرحلة ٤ — اختبار الجوال والطلبات والتسليم",
+        phase_4_d: "إجراء معاملات تجريبية والتحقق من إشعارات الطلبات قبل الإطلاق.",
+        footer_tagline: "متجر عمرو — خيارات طازجة لكل يوم. تصور متجر إلكتروني حديث مصمم لتجربة تسوق غذائي سريعة ومريحة.",
+        footer_aisles: "أقسام المتجر",
+        footer_care: "خدمة العملاء",
+        footer_delivery: "مناطق ومواعيد التوصيل",
+        footer_payment: "إعدادات الدفع والإطلاق",
+        footer_freshness: "ضمان الطزاجة ١٠٠٪",
+        footer_copy: "© ٢٠٢٦ متجر عمرو. تصور الموقع والنموذج التفاعلي.",
+        footer_note: "واجهة عرض تجريبية — لا يتم خصم أي مدفوعات حقيقية.",
+        add_to_cart: "أضف إلى السلة",
+        quick_view: "التفاصيل",
+        cart_title: "سلة التسوق",
+        cart_empty_t: "سلة التسوق فارغة",
+        cart_empty_d: "أضف الخضروات الطازجة أو الخبز الدافئ أو أساسيات المطبخ لبدء طلبك.",
+        cart_browse: "تصفح المنتجات",
+        subtotal: "المجموع الفرعي",
+        delivery_fee: "رسوم التوصيل",
+        free: "مجاني",
+        total: "الإجمالي الكلي",
+        proceed_checkout: "متابعة إلى الدفع التجريبي",
+        back_to_cart: "→ العودة إلى السلة",
+        checkout_title: "إتمام الطلب (تجريبي)",
+        checkout_notice: "هذه صفحة دفع تجريبية للعرض فقط ولن يتم تنفيذ أي خصم مالي.",
+        full_name: "اسم العميل",
+        delivery_address: "الحي / عنوان التوصيل",
+        delivery_slot: "موعد التوصيل المفضل",
+        slot_1: "اليوم، خلال ٤٥ دقيقة (توصيل سريع)",
+        slot_2: "اليوم، ٦:٠٠ مساءً – ٨:٠٠ مساءً",
+        slot_3: "غداً صباحاً، ٩:٠٠ صباحاً – ١١:٠٠ صباحاً",
+        place_demo_order: "تأكيد الطلب التجريبي",
+        order_confirmed_t: "تم تأكيد طلبك التجريبي!",
+        order_confirmed_d: "شكراً لتجربة متجر عمرو. تفاصيل الطلب التجريبي موضحة أدناه.",
+        start_new_order: "متابعة التسوق",
+        added_toast: "تمت إضافته إلى السلة",
+        free_away: "أضف بقيمة ${amount} للحصول على توصيل مجاني",
+        free_unlocked: "تهانينا! حصلت على توصيل مجاني لطلبك!"
+      }
+    };
+
+    // 16 Everyday Food Products across 4 Categories
+    const products = [
+      // Fresh Produce
+      { id: 1, category: 'produce', emoji: '🥑', price: 4.50, unit_en: 'Pack of 3', unit_ar: 'عبوة ٣ حبات', badge_en: 'Best Seller', badge_ar: 'الأكثر مبيعاً', name_en: 'Hass Organic Avocados', name_ar: 'أفوكادو عضوي طازج', desc_en: 'Creamy, ripe Hass avocados sourced from local sustainable orchards.', desc_ar: 'أفوكادو ناضج وكريمي مختار بعناية من مزارع محلية مستدامة.' },
+      { id: 2, category: 'produce', emoji: '🍅', price: 2.80, unit_en: '1 kg', unit_ar: '١ كجم', badge_en: 'Morning Pick', badge_ar: 'قطف الصباح', name_en: 'Vine-Ripened Cherry Tomatoes', name_ar: 'طماطم شيري على العنقود', desc_en: 'Sweet, juicy red cherry tomatoes harvested at peak ripeness.', desc_ar: 'طماطم شيري حمراء حلوة وعصيرية مقطوفة في ذروة نضجها.' },
+      { id: 3, category: 'produce', emoji: '🥬', price: 1.90, unit_en: '250g Bunch', unit_ar: 'حزمة ٢٥٠ جم', badge_en: 'Farm Fresh', badge_ar: 'طازج يومياً', name_en: 'Crisp Baby Spinach Leaves', name_ar: 'أوراق سبانخ صغيرة طازجة', desc_en: 'Washed, tender baby spinach leaves ready for salads and sautés.', desc_ar: 'أوراق سبانخ طرية ومغسولة جاهزة للسلطات والطهي السريع.' },
+      { id: 4, category: 'produce', emoji: '🍓', price: 3.60, unit_en: '400g Punnet', unit_ar: 'عبوة ٤٠٠ جم', badge_en: 'Seasonal', badge_ar: 'موسمي', name_en: 'Sweet Garden Strawberries', name_ar: 'فراولة بلدي حلوة', desc_en: 'Fragrant, ruby-red strawberries bursting with natural sweetness.', desc_ar: 'فراولة حمراء عطرة غنية بالمذاق الحلو الطبيعي.' },
+
+      // Dairy & Eggs
+      { id: 5, category: 'dairy', emoji: '🥚', price: 5.20, unit_en: '12 Large Eggs', unit_ar: 'كرتونة ١٢ بيضة', badge_en: 'Free-Range', badge_ar: 'بيض بلدي', name_en: 'Pasture-Raised Brown Eggs', name_ar: 'بيض مزارع عضوي طازج', desc_en: 'Rich golden yolks from hens raised on open green pastures.', desc_ar: 'بيض طازج بصفار ذهبي غني من دجاج يربى في مراعي مفتوحة.' },
+      { id: 6, category: 'dairy', emoji: '🥛', price: 2.40, unit_en: '1 Liter Glass', unit_ar: 'زجاجة ١ لتر', badge_en: 'Daily Fresh', badge_ar: 'حليب اليوم', name_en: 'Whole Farm Fresh Milk', name_ar: 'حليب مزرعة كامل الدسم', desc_en: 'Gently pasteurized whole milk bottled fresh every morning.', desc_ar: 'حليب بقري طبيعي مبستر بلطف ومعبأ طازجاً كل صباح.' },
+      { id: 7, category: 'dairy', emoji: '🧀', price: 4.90, unit_en: '300g Block', unit_ar: 'قطعة ٣٠٠ جم', badge_en: 'Artisanal', badge_ar: 'جبن طبيعي', name_en: 'Creamy White Feta Cheese', name_ar: 'جبنة فيتا بيضاء كريمية', desc_en: 'Authentic brined white cheese with a smooth, tangy finish.', desc_ar: 'جبنة بيضاء طبيعية بقوام كريمي ناعم ومذاق متوازن.' },
+      { id: 8, category: 'dairy', emoji: '🥣', price: 3.10, unit_en: '500g Tub', unit_ar: 'عبوة ٥٠٠ جم', badge_en: 'High Protein', badge_ar: 'غني بالبروتين', name_en: 'Thick Greek Strained Yogurt', name_ar: 'زبادي يوناني طبيعي كثيف', desc_en: 'Velvety, protein-rich strained yogurt made with pure farm milk.', desc_ar: 'زبادي يوناني كريمي غني بالبروتين مصنوع من حليب المزرعة النقي.' },
+
+      // Bakery
+      { id: 9, category: 'bakery', emoji: '🍞', price: 4.20, unit_en: '750g Loaf', unit_ar: 'رغيف ٧٥٠ جم', badge_en: 'Baked 6 AM', badge_ar: 'مخبوز ٦ صباحاً', name_en: 'Country Stone-Baked Sourdough', name_ar: 'خبز ساوردو ريفي مخبوز على الحجر', desc_en: 'Naturally leavened 24-hour fermented loaf with a crisp golden crust.', desc_ar: 'خبز مخمر طبيعياً لمدة ٢٤ ساعة بقشرة ذهبية مقرمشة ولب طري.' },
+      { id: 10, category: 'bakery', emoji: '🥐', price: 3.80, unit_en: 'Pack of 4', unit_ar: 'عبوة ٤ قطع', badge_en: 'All Butter', badge_ar: 'زبدة طبيعية', name_en: 'Flaky French Butter Croissants', name_ar: 'كرواسون فرنسي بالزبدة', desc_en: 'Golden layered croissants baked with cultured farm butter.', desc_ar: 'كرواسون مورق وهش مخبوز بالزبدة الطبيعية الفاخرة.' },
+      { id: 11, category: 'bakery', emoji: '🫓', price: 2.20, unit_en: '6 Flatbreads', unit_ar: '٦ أرغفة', badge_en: 'Everyday', badge_ar: 'أساسي يومي', name_en: 'Whole-Wheat Tandoor Flatbread', name_ar: 'خبز بر بالحبوب الكاملة', desc_en: 'Soft, wholesome flatbreads baked with 100% stone-ground wheat.', desc_ar: 'خبز طري وصحي مخبوز من دقيق القمح الكامل المطحون على الحجر.' },
+      { id: 12, category: 'bakery', emoji: '🥯', price: 3.40, unit_en: 'Pack of 4', unit_ar: 'عبوة ٤ قطع', badge_en: 'Toasted Seed', badge_ar: 'سمسم محمص', name_en: 'Sesame & Nigella Seed Bagels', name_ar: 'بيجل بالسمسم وحبة البركة', desc_en: 'Chewy artisan bagels topped with toasted white sesame and black seeds.', desc_ar: 'بيجل طازج مغطى بالسمسم المحمص وحبة البركة.' },
+
+      // Pantry Staples
+      { id: 13, category: 'pantry', emoji: '🫒', price: 11.50, unit_en: '500ml Bottle', unit_ar: 'زجاجة ٥٠٠ مل', badge_en: 'Cold Pressed', badge_ar: 'عصرة أولى', name_en: 'Extra-Virgin Cold-Pressed Olive Oil', name_ar: 'زيت زيتون بكر ممتاز عصرة أولى', desc_en: 'First-harvest cold-pressed olive oil with peppery, fruity notes.', desc_ar: 'زيت زيتون بكر معصور على البارد من القطفة الأولى بنكهة غنية.' },
+      { id: 14, category: 'pantry', emoji: '🍯', price: 8.90, unit_en: '400g Jar', unit_ar: 'برطمان ٤٠٠ جم', badge_en: '100% Pure', badge_ar: 'نقي ١٠٠٪', name_en: 'Raw Wildflower Blossom Honey', name_ar: 'عسل زهور برية خام طبيعي', desc_en: 'Unfiltered, raw blossom honey harvested from local apiaries.', desc_ar: 'عسل نحل خام غير مفلتر من مناحل زهور برية طبيعية.' },
+      { id: 15, category: 'pantry', emoji: '🌾', price: 5.50, unit_en: '2 kg Bag', unit_ar: 'كيس ٢ كجم', badge_en: 'Pantry Essential', badge_ar: 'أساسي للمطبخ', name_en: 'Aged Long-Grain Basmati Rice', name_ar: 'أرز بسمتي فاخر طويل الحبة', desc_en: 'Aromatic aged basmati grains that cook up fluffy and separate.', desc_ar: 'أرز بسمتي معتق عطر الحبة يُطهى بقوام خفيف ومفلفل.' },
+      { id: 16, category: 'pantry', emoji: '🥫', price: 3.20, unit_en: '2x 400g Tins', unit_ar: 'عبوتان × ٤٠٠ جم', badge_en: 'Rich Flavor', badge_ar: 'نكهة غنية', name_en: 'Crushed Plum Tomatoes & Basil', name_ar: 'طماطم مهروسة بالريحان الطازج', desc_en: 'Sun-ripened peeled plum tomatoes packed with sweet basil leaves.', desc_ar: 'طماطم ناضجة مقشرة ومهروسة مع أوراق الريحان العطرة.' }
+    ];
+
+    // App State
+    let currentLang = 'en';
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let cart = []; // { id, qty }
+    let checkoutStep = 'cart'; // 'cart' | 'form' | 'confirmed'
+    const FREE_DELIVERY_THRESHOLD = 25.00;
+    const DELIVERY_FEE = 3.00;
+
+    // Toggle EN / AR
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      const htmlEl = document.documentElement;
+      htmlEl.lang = currentLang;
+      htmlEl.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+      document.getElementById('langLabel').textContent = currentLang === 'en' ? 'عربي' : 'English';
+
+      // Translate static text nodes
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) {
+          el.textContent = i18n[currentLang][key];
+        }
+      });
+
+      // Translate placeholders
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (i18n[currentLang][key]) {
+          el.placeholder = i18n[currentLang][key];
+        }
+      });
+
+      renderProducts();
+      renderCart();
+    }
+
+    // Filter Category
+    function filterCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const isMatch = btn.getAttribute('data-filter') === cat;
+        btn.className = isMatch
+          ? 'filter-pill active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-forest text-cream transition-all cursor-pointer'
+          : 'filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-forest border border-forest/15 hover:border-forest transition-all cursor-pointer';
+      });
+      renderProducts();
+      const prodSec = document.getElementById('products');
+      if (cat !== 'all' && prodSec) {
+        prodSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function resetFilters() {
+      activeCategory = 'all';
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('mobileSearchInput').value = '';
+      filterCategory('all');
+    }
+
+    // Render Product Grid
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptyState');
+
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === 'all' || p.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchQuery = !q ||
+          p.name_en.toLowerCase().includes(q) ||
+          p.name_ar.includes(q) ||
+          p.desc_en.toLowerCase().includes(q) ||
+          p.desc_ar.includes(q);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(p => {
+        const name = currentLang === 'en' ? p.name_en : p.name_ar;
+        const desc = currentLang === 'en' ? p.desc_en : p.desc_ar;
+        const unit = currentLang === 'en' ? p.unit_en : p.unit_ar;
+        const badge = currentLang === 'en' ? p.badge_en : p.badge_ar;
+        const inCart = cart.find(item => item.id === p.id);
+
+        return `
+          <div class="bg-white rounded-3xl p-5 border border-forest/10 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group animate-fade">
+            <div>
+              <div class="relative bg-cream rounded-2xl h-40 flex items-center justify-center mb-4 overflow-hidden">
+                <span class="absolute top-3 start-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-forest-muted text-forest">${badge}</span>
+                <button onclick="openQuickView(${p.id})" class="absolute top-3 end-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/90 text-forest hover:bg-forest hover:text-white transition-colors cursor-pointer">
+                  ${i18n[currentLang].quick_view}
+                </button>
+                <span class="text-6xl group-hover:scale-110 transition-transform duration-300 select-none">${p.emoji}</span>
+              </div>
+
+              <div class="flex items-center justify-between text-xs text-forest/55 font-medium mb-1">
+                <span>${i18n[currentLang]['cat_' + p.category]}</span>
+                <span>${unit}</span>
+              </div>
+
+              <h3 class="font-display font-bold text-base text-forest leading-snug">${name}</h3>
+              <p class="text-xs text-forest/65 mt-1.5 line-clamp-2 leading-relaxed">${desc}</p>
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-forest/10 flex items-center justify-between gap-2">
+              <span class="font-display font-extrabold text-lg text-forest">$${p.price.toFixed(2)}</span>
+              ${inCart ? `
+                <div class="inline-flex items-center gap-2 bg-forest text-cream rounded-full px-2.5 py-1.5">
+                  <button onclick="updateQty(${p.id}, -1)" class="w-6 h-6 rounded-full bg-white/15 hover:bg-tangerine flex items-center justify-center text-sm font-bold cursor-pointer">−</button>
+                  <span class="text-xs font-bold min-w-[16px] text-center">${inCart.qty}</span>
+                  <button onclick="updateQty(${p.id}, 1)" class="w-6 h-6 rounded-full bg-white/15 hover:bg-tangerine flex items-center justify-center text-sm font-bold cursor-pointer">+</button>
+                </div>
+              ` : `
+                <button onclick="addToCart(${p.id})" class="inline-flex items-center gap-1.5 bg-tangerine hover:bg-tangerine-hover text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xs transition-all cursor-pointer">
+                  <span>+</span>
+                  <span>${i18n[currentLang].add_to_cart}</span>
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Quick View Modal
+    function openQuickView(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      const name = currentLang === 'en' ? p.name_en : p.name_ar;
+      const desc = currentLang === 'en' ? p.desc_en : p.desc_ar;
+      const unit = currentLang === 'en' ? p.unit_en : p.unit_ar;
+      const badge = currentLang === 'en' ? p.badge_en : p.badge_ar;
+
+      document.getElementById('quickViewContent').innerHTML = `
+        <div class="text-center space-y-4">
+          <div class="w-28 h-28 mx-auto rounded-3xl bg-white flex items-center justify-center text-6xl shadow-xs border border-forest/10">
+            ${p.emoji}
+          </div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-forest-muted text-forest">${badge} • ${unit}</span>
+          <h3 class="font-display font-extrabold text-2xl text-forest">${name}</h3>
+          <p class="text-sm text-forest/70 leading-relaxed">${desc}</p>
+          <div class="pt-4 flex items-center justify-between border-t border-forest/10">
+            <span class="font-display font-extrabold text-2xl text-forest">$${p.price.toFixed(2)}</span>
+            <button onclick="addToCart(${p.id}); closeQuickView();" class="bg-tangerine hover:bg-tangerine-hover text-white font-bold px-6 py-3 rounded-full text-sm transition-colors cursor-pointer">
+              + ${i18n[currentLang].add_to_cart}
+            </button>
+          </div>
+        </div>
+      `;
+      const modal = document.getElementById('quickViewModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeQuickView() {
+      const modal = document.getElementById('quickViewModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Cart Operations
+    function addToCart(id) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, qty: 1 });
+      }
+      const p = products.find(item => item.id === id);
+      const name = currentLang === 'en' ? p.name_en : p.name_ar;
+      showToast(`${name} — ${i18n[currentLang].added_toast}`);
+      renderProducts();
+      renderCart();
+    }
+
+    function updateQty(id, delta) {
+      const idx = cart.findIndex(item => item.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      renderProducts();
+      renderCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(item => item.id !== id);
+      renderProducts();
+      renderCart();
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cartDrawer');
+      if (open) {
+        checkoutStep = 'cart';
+        renderCart();
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function renderCart() {
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartBadge').textContent = totalCount;
+
+      const subtotal = cart.reduce((sum, item) => {
+        const p = products.find(prod => prod.id === item.id);
+        return sum + (p ? p.price * item.qty : 0);
+      }, 0);
+
+      // Update free delivery progress
+      const remaining = Math.max(0, FREE_DELIVERY_THRESHOLD - subtotal);
+      const pct = Math.min(100, (subtotal / FREE_DELIVERY_THRESHOLD) * 100);
+      document.getElementById('deliveryProgressBar').style.width = `${pct}%`;
+      document.getElementById('freeDeliveryText').textContent = remaining > 0
+        ? i18n[currentLang].free_away.replace('${amount}', `$${remaining.toFixed(2)}`)
+        : i18n[currentLang].free_unlocked;
+
+      const body = document.getElementById('cartBody');
+      const footer = document.getElementById('cartFooter');
+
+      // Step 3: Confirmed Prototype Order
+      if (checkoutStep === 'confirmed') {
+        body.innerHTML = `
+          <div class="text-center py-8 space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-full bg-forest-muted text-forest flex items-center justify-center text-3xl">✓</div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-tangerine-soft text-tangerine">${i18n[currentLang].proto_badge}</span>
+            <h4 class="font-display font-extrabold text-2xl text-forest">${i18n[currentLang].order_confirmed_t}</h4>
+            <p class="text-sm text-forest/70 leading-relaxed">${i18n[currentLang].order_confirmed_d}</p>
+            <div class="bg-white p-4 rounded-2xl border border-forest/10 text-start text-xs space-y-1.5 text-forest/80">
+              <p><strong>Ref:</strong> #AMR-${Math.floor(100000 + Math.random() * 900000)}</p>
+              <p><strong>Status:</strong> Prototype Simulation Complete</p>
+            </div>
+          </div>
+        `;
+        footer.innerHTML = `
+          <button onclick="finishDemoOrder()" class="w-full bg-forest hover:bg-forest-light text-cream font-bold py-3.5 rounded-full text-sm transition-colors cursor-pointer">
+            ${i18n[currentLang].start_new_order}
+          </button>
+        `;
+        return;
+      }
+
+      // Empty Cart
+      if (cart.length === 0) {
+        body.innerHTML = `
+          <div class="text-center py-16 space-y-3">
+            <span class="text-5xl block">🧺</span>
+            <h4 class="font-display font-bold text-lg text-forest">${i18n[currentLang].cart_empty_t}</h4>
+            <p class="text-xs text-forest/65 max-w-xs mx-auto leading-relaxed">${i18n[currentLang].cart_empty_d}</p>
+          </div>
+        `;
+        footer.innerHTML = `
+          <button onclick="toggleCart(false)" class="w-full bg-forest text-cream font-bold py-3.5 rounded-full text-sm cursor-pointer">
+            ${i18n[currentLang].cart_browse}
+          </button>
+        `;
+        return;
+      }
+
+      const deliveryCost = subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
+      const grandTotal = subtotal + deliveryCost;
+
+      // Step 2: Demo Checkout Form
+      if (checkoutStep === 'form') {
+        body.innerHTML = `
+          <div class="space-y-4">
+            <button onclick="checkoutStep='cart'; renderCart();" class="text-xs font-bold text-forest hover:text-tangerine cursor-pointer">
+              ${i18n[currentLang].back_to_cart}
+            </button>
+            <div class="p-3.5 rounded-2xl bg-tangerine-soft border border-tangerine/20 text-xs text-forest font-medium">
+              <strong>${i18n[currentLang].proto_badge}:</strong> ${i18n[currentLang].checkout_notice}
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-forest mb-1">${i18n[currentLang].full_name}</label>
+              <input type="text" value="Amr Customer" class="w-full bg-white border border-forest/15 rounded-xl px-3.5 py-2.5 text-sm text-forest" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-forest mb-1">${i18n[currentLang].delivery_address}</label>
+              <input type="text" value="14 Green Valley St, Apt 4" class="w-full bg-white border border-forest/15 rounded-xl px-3.5 py-2.5 text-sm text-forest" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-forest mb-1">${i18n[currentLang].delivery_slot}</label>
+              <select class="w-full bg-white border border-forest/15 rounded-xl px-3.5 py-2.5 text-sm text-forest">
+                <option>${i18n[currentLang].slot_1}</option>
+                <option>${i18n[currentLang].slot_2}</option>
+                <option>${i18n[currentLang].slot_3}</option>
+              </select>
+            </div>
+          </div>
+        `;
+        footer.innerHTML = `
+          <div class="flex items-center justify-between text-sm font-extrabold text-forest">
+            <span>${i18n[currentLang].total}</span>
+            <span>$${grandTotal.toFixed(2)}</span>
+          </div>
+          <button onclick="checkoutStep='confirmed'; renderCart();" class="w-full bg-tangerine hover:bg-tangerine-hover text-white font-bold py-3.5 rounded-full text-sm shadow-md transition-colors cursor-pointer">
+            ${i18n[currentLang].place_demo_order}
+          </button>
+        `;
+        return;
+      }
+
+      // Step 1: Cart Items List
+      body.innerHTML = cart.map(item => {
+        const p = products.find(prod => prod.id === item.id);
+        const name = currentLang === 'en' ? p.name_en : p.name_ar;
+        const unit = currentLang === 'en' ? p.unit_en : p.unit_ar;
+        return `
+          <div class="flex items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-forest/10">
+            <div class="flex items-center gap-3">
+              <span class="w-12 h-12 rounded-xl bg-cream flex items-center justify-center text-2xl shrink-0">${p.emoji}</span>
+              <div>
+                <h4 class="font-bold text-sm text-forest leading-tight">${name}</h4>
+                <span class="text-xs text-forest/55">${unit} • $${p.price.toFixed(2)}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="inline-flex items-center gap-1.5 bg-cream rounded-full px-2 py-1 border border-forest/10">
+                <button onclick="updateQty(${p.id}, -1)" class="w-5 h-5 rounded-full hover:bg-forest hover:text-white text-forest text-xs font-bold cursor-pointer">−</button>
+                <span class="text-xs font-bold min-w-[14px] text-center">${item.qty}</span>
+                <button onclick="updateQty(${p.id}, 1)" class="w-5 h-5 rounded-full hover:bg-forest hover:text-white text-forest text-xs font-bold cursor-pointer">+</button>
+              </div>
+              <button onclick="removeFromCart(${p.id})" class="text-xs text-forest/40 hover:text-tangerine p-1 cursor-pointer" title="Remove">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      footer.innerHTML = `
+        <div class="space-y-1.5 text-xs">
+          <div class="flex justify-between text-forest/70">
+            <span>${i18n[currentLang].subtotal}</span>
+            <span>$${subtotal.toFixed(2)}</span>
+          </div>
+          <div class="flex justify-between text-forest/70">
+            <span>${i18n[currentLang].delivery_fee}</span>
+            <span class="${deliveryCost === 0 ? 'text-forest font-bold' : ''}">${deliveryCost === 0 ? i18n[currentLang].free : '$' + deliveryCost.toFixed(2)}</span>
+          </div>
+          <div class="flex justify-between text-base font-display font-extrabold text-forest pt-2 border-t border-forest/10">
+            <span>${i18n[currentLang].total}</span>
+            <span>$${grandTotal.toFixed(2)}</span>
+          </div>
+        </div>
+        <button onclick="checkoutStep='form'; renderCart();" class="w-full bg-tangerine hover:bg-tangerine-hover text-white font-bold py-3.5 rounded-full text-sm shadow-md transition-colors cursor-pointer">
+          ${i18n[currentLang].proceed_checkout}
+        </button>
+      `;
+    }
+
+    function finishDemoOrder() {
+      cart = [];
+      checkoutStep = 'cart';
+      renderProducts();
+      renderCart();
+      toggleCart(false);
+    }
+
+    // Toast Helper
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    // Search Listeners
+    document.getElementById('searchInput').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      document.getElementById('mobileSearchInput').value = searchQuery;
+      renderProducts();
+    });
+
+    document.getElementById('mobileSearchInput').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      document.getElementById('searchInput').value = searchQuery;
+      renderProducts();
+    });
+
+    // Initial Render
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
